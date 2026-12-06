@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lettercurrent — a wake-chaining word game</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell" aria-label="Lettercurrent word game">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">A wake-chaining word game</p>
+        <h1>Lettercurrent</h1>
+        <p class="tagline">Build words from the rack. The last letter of each accepted word becomes the wake: start your next word with it to keep the current alive.</p>
+      </div>
+      <div class="score-card" aria-label="Game score">
+        <span>Total score</span>
+        <strong id="totalScore">0</strong>
+        <small id="roundLabel">Ready</small>
+      </div>
+    </header>
+
+    <section class="layout">
+      <article class="panel play-panel">
+        <div class="round-head">
+          <div>
+            <h2 id="roundTitle">How to play</h2>
+            <p id="roundGoal">Reach each round target before your submissions run out.</p>
+          </div>
+          <div class="target-box">
+            <span>Round target</span>
+            <strong id="targetScore">—</strong>
+          </div>
+        </div>
+
+        <div id="startScreen" class="start-screen">
+          <h3>The twist: every word leaves a wake</h3>
+          <ol>
+            <li>Click letter tiles or type to build a word from the rack.</li>
+            <li>Press <kbd>Enter</kbd> or Submit. Longer words score more.</li>
+            <li>An accepted word leaves a wake letter: its last letter. Start the next word with that letter for +10.</li>
+            <li>Each round also has a current bonus, shown before you play.</li>
+            <li>The ✦ tile is a wild vowel: it can stand for A, E, I, O, or U once per round.</li>
+          </ol>
+          <p class="controls">Controls: mouse or typing · Backspace removes · Enter submits · Shuffle rotates the rack · Hint costs 5 points.</p>
+          <button id="startButton" class="primary" type="button">Start four rounds</button>
+        </div>
+
+        <div id="gameScreen" class="game-screen" hidden>
+          <div class="status-row">
+            <div class="pill">Wake letter <strong id="wakeLetter">—</strong></div>
+            <div class="pill">Current <strong id="currentLabel">—</strong></div>
+            <div class="pill">Submissions <strong id="submissionsLeft">—</strong></div>
+            <div class="pill">Round score <strong id="roundScore">0</strong></div>
+          </div>
+
+          <div class="progress" aria-label="Round progress"><span id="progressBar"></span></div>
+
+          <div class="word-line" aria-label="Current word">
+            <span id="currentWord" class="current-word">Build a word</span>
+            <span id="wordHint" class="word-hint">Use rack letters. Start with the wake letter for a bonus.</span>
+          </div>
+
+          <div id="rack" class="rack" aria-label="Letter rack"></div>
+
+          <div class="actions">
+            <button id="submitButton" class="primary" type="button">Submit word</button>
+            <button id="clearButton" type="button">Clear</button>
+            <button id="shuffleButton" type="button">Shuffle</button>
+            <button id="hintButton" type="button">Hint −5</button>
+          </div>
+
+          <p id="feedback" class="feedback" role="status" aria-live="polite">Round 1 is ready. Find a word that starts with the wake letter.</p>
+        </div>
+
+        <div id="endScreen" class="end-screen" hidden>
+          <p class="eyebrow">Final current</p>
+          <h3 id="finalTitle">Game complete</h3>
+          <p id="finalSummary">You finished Lettercurrent.</p>
+          <div class="final-grid">
+            <div><span>Final score</span><strong id="finalScore">0</strong></div>
+            <div><span>Best word</span><strong id="bestWord">—</strong></div>
+            <div><span>Rounds cleared</span><strong id="roundsCleared">0/4</strong></div>
+          </div>
+          <button id="againButton" class="primary" type="button">Play again</button>
+        </div>
+      </article>
+
+      <aside class="panel side-panel" aria-label="Rules and found words">
+        <h2>Rules on screen</h2>
+        <ul class="rules">
+          <li><strong>Wake:</strong> last letter of an accepted word; start the next word with it for +10.</li>
+          <li><strong>Current:</strong> a round bonus, such as ending with a vowel or using a double letter.</li>
+          <li><strong>Wild vowel:</strong> ✦ can replace one vowel, once per round.</li>
+          <li><strong>Scoring:</strong> letter points + length bonus + wake bonus + current bonus.</li>
+          <li><strong>Finish:</strong> four rounds. Clear a round by reaching its target.</li>
+        </ul>
+        <h3>Words found</h3>
+        <ol id="foundWords" class="found-words">
+          <li class="empty">No words yet. Your chain will appear here.</li>
+        </ol>
+        <div class="legend">
+          <span><i class="dot wake-dot"></i> wake start</span>
+          <span><i class="dot wild-dot"></i> wild vowel</span>
+          <span><i class="dot used-dot"></i> used tile</span>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="words.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
